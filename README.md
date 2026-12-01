@@ -11,7 +11,7 @@ Adds support for **Groundwork Simulator 0.1.4.8 on Windows x64**. The same insta
 3. Clear any old `--map` or `--no-menu` Steam launch options. Launch the game and choose the map under **New Game**.
 4. To restore the verified original executable, close the game and run `Restore_Original.cmd`.
 
-[Download the v0.3.3 ZIP](https://raw.githubusercontent.com/Set5dot0/groundwork-simulator-mods/main/downloads/Groundwork_Menu_Map_Selector_v0.3.3.zip) · [Releases](https://github.com/Set5dot0/groundwork-simulator-mods/releases) · [0.1.4.8 patch source and test scope](menu-map-selector/source/0.1.4.8/VALIDATION.txt)
+[Download the v0.3.3 ZIP](https://github.com/Set5dot0/groundwork-simulator-mods/releases/download/menu-map-selector-v0.3.3/Groundwork_Menu_Map_Selector_v0.3.3.zip) · [Releases](https://github.com/Set5dot0/groundwork-simulator-mods/releases) · [0.1.4.8 patch source and test scope](menu-map-selector/source/0.1.4.8/VALIDATION.txt)
 
 ## Map compatibility on 0.1.4.8
 
@@ -21,3 +21,15 @@ Adds support for **Groundwork Simulator 0.1.4.8 on Windows x64**. The same insta
 | [Silverpine Reach v2.4](https://github.com/Set5dot0/groundwork-simulator-mods/releases/tag/silverpine-reach-v2.4) | The standalone and launcher map package passed integrity checks. Its map identity, path and source passed native new game and save reload handoff. |
 
 The selector patch and reverse transform matched exact executable hashes. The native checks ran at both preferred and relocated image bases and stopped before world deserialization. Live Windows gameplay remains unverified.
+
+## Launcher and additional mods
+
+| Project | GitHub release |
+| --- | --- |
+| Groundwork Mod Launcher | [v0.2.22](https://github.com/Set5dot0/groundwork-mod-loader/releases/tag/v0.2.22) |
+| Orange Lambo Campaign | [v0.1.8](https://github.com/Set5dot0/groundwork-sim-sports-car/releases/tag/v0.1.8) |
+| Paydirt Slots | [v0.1.5](https://github.com/Set5dot0/Groundwork-Sim-Slots/releases/tag/v0.1.5) |
+| Railway Shuttle | [v0.2.10](https://github.com/Set5dot0/Groundwork-Sim-Train/releases/tag/v0.2.10) |
+| Ready-Set-Gas Semi | [v0.3.4](https://github.com/Set5dot0/Groundwork-Sim-Tanker/releases/tag/v0.3.4) |
+| Quarry Side Dump | [v0.1.6 in the launcher](https://github.com/Set5dot0/groundwork-mod-loader/releases/tag/v0.2.22) |
+| Groundwork Save Editor | [v0.1.0](https://github.com/Set5dot0/Groundwork-Sim-Save-Editor/releases/tag/v0.1.0) |
