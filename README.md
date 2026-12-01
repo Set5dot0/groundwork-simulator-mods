@@ -18,6 +18,6 @@ Adds support for **Groundwork Simulator 0.1.4.8 on Windows x64**. The same insta
 | Map | Offline validation |
 | --- | --- |
 | [Titan Canyon v0.36](https://github.com/Set5dot0/groundwork-simulator-mods/releases/tag/titan-canyon-v0.36) | Package passed integrity checks. Its map identity, path and source passed native new game and save reload handoff. |
-| [Silverpine Reach v2.4](https://github.com/Set5dot0/groundwork-mod-loader/releases) | The launcher map package passed integrity checks. Its map identity, path and source passed native new game and save reload handoff. |
+| [Silverpine Reach v2.4](https://github.com/Set5dot0/groundwork-simulator-mods/releases/tag/silverpine-reach-v2.4) | The standalone and launcher map package passed integrity checks. Its map identity, path and source passed native new game and save reload handoff. |
 
 The selector patch and reverse transform matched exact executable hashes. The native checks ran at both preferred and relocated image bases and stopped before world deserialization. Live Windows gameplay remains unverified.
