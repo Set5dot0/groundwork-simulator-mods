@@ -18,6 +18,7 @@ Adds support for **Groundwork Simulator 0.1.4.8 on Windows x64**. The same insta
 | Map | Offline validation |
 | --- | --- |
 | [Titan Canyon v0.36](https://github.com/Set5dot0/groundwork-simulator-mods/releases/tag/titan-canyon-v0.36) | Package passed integrity checks. Its map identity, path and source passed native new game and save reload handoff. |
+| [Silverpine Reach v2.6](https://github.com/Set5dot0/groundwork-simulator-mods/releases/tag/silverpine-reach-v2.6) | Four former gravel pads blend into the surrounding terrain, and three road stretches have ruts and washouts. The archive, access lanes and bay heights passed offline checks. Included in Launcher v0.2.25. |
 | [Silverpine Reach v2.4](https://github.com/Set5dot0/groundwork-simulator-mods/releases/tag/silverpine-reach-v2.4) | The standalone and launcher map package passed integrity checks. Its map identity, path and source passed native new game and save reload handoff. |
 
 The selector patch and reverse transform matched exact executable hashes. The native checks ran at both preferred and relocated image bases and stopped before world deserialization. Live Windows gameplay remains unverified.
@@ -26,10 +27,10 @@ The selector patch and reverse transform matched exact executable hashes. The na
 
 | Project | GitHub release |
 | --- | --- |
-| Groundwork Mod Launcher | [v0.2.24](https://github.com/Set5dot0/groundwork-mod-loader/releases/tag/v0.2.24) |
+| Groundwork Mod Launcher | [v0.2.25](https://github.com/Set5dot0/groundwork-mod-loader/releases/tag/v0.2.25) |
 | Orange Lambo Campaign | [v0.1.8](https://github.com/Set5dot0/groundwork-sim-sports-car/releases/tag/v0.1.8) |
 | Paydirt Slots | [v0.1.6](https://github.com/Set5dot0/Groundwork-Sim-Slots/releases/tag/v0.1.6) |
 | Railway Shuttle | [v0.2.10](https://github.com/Set5dot0/Groundwork-Sim-Train/releases/tag/v0.2.10) |
 | Ready-Set-Gas Semi | [v0.3.5](https://github.com/Set5dot0/Groundwork-Sim-Tanker/releases/tag/v0.3.5) |
-| Quarry Side Dump | [v0.1.7 in the launcher](https://github.com/Set5dot0/groundwork-mod-loader/releases/tag/v0.2.24) |
+| Quarry Side Dump | [v0.1.7 in the launcher](https://github.com/Set5dot0/groundwork-mod-loader/releases/tag/v0.2.25) |
 | Groundwork Save Editor | [v0.1.0](https://github.com/Set5dot0/Groundwork-Sim-Save-Editor/releases/tag/v0.1.0) |
