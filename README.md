@@ -18,7 +18,7 @@ Supports **Groundwork Simulator 0.1.4.8 on Windows x64**. The same installer als
 | Map | Offline validation |
 | --- | --- |
 | [Titan Canyon v0.36](https://github.com/Set5dot0/groundwork-simulator-mods/releases/tag/titan-canyon-v0.36-r1) | Package passed integrity checks. Its map identity, path and source passed native new game and save reload handoff. |
-| [Silverpine Reach v2.6](https://github.com/Set5dot0/groundwork-simulator-mods/releases/tag/silverpine-reach-v2.6-r1) | Four former gravel pads blend into the surrounding terrain, and three road stretches have ruts and washouts. The archive, access lanes and bay heights passed offline checks. Included in Launcher v0.2.26. |
+| [Silverpine Reach v2.6](https://github.com/Set5dot0/groundwork-simulator-mods/releases/tag/silverpine-reach-v2.6-r1) | Four former gravel pads blend into the surrounding terrain, and three road stretches have ruts and washouts. The archive, access lanes and bay heights passed offline checks. Temporarily unavailable in the current launcher. |
 | [Silverpine Reach v2.4](https://github.com/Set5dot0/groundwork-simulator-mods/releases/tag/silverpine-reach-v2.4) | The standalone and launcher map package passed integrity checks. Its map identity, path and source passed native new game and save reload handoff. |
 
 The selector patch and reverse transform matched exact executable hashes. The native checks ran at both preferred and relocated image bases and stopped before world deserialization. Live Windows gameplay remains unverified.
@@ -27,12 +27,12 @@ The selector patch and reverse transform matched exact executable hashes. The na
 
 | Project | GitHub release |
 | --- | --- |
-| Groundwork Mod Launcher | [v0.2.53](https://github.com/Set5dot0/groundwork-mod-loader/releases/tag/v0.2.53) |
+| Groundwork Mod Launcher | [v0.2.56](https://github.com/Set5dot0/groundwork-mod-loader/releases/tag/v0.2.56) |
 | Orange Lambo Campaign | [v0.1.27](https://github.com/Set5dot0/groundwork-sim-sports-car/releases/tag/v0.1.27) |
 | Paydirt Slots | [v0.1.17](https://github.com/Set5dot0/Groundwork-Sim-Slots/releases/tag/v0.1.17) |
 | Railway Shuttle | [v0.2.11](https://github.com/Set5dot0/Groundwork-Sim-Train/releases/tag/v0.2.11) |
-| Ready-Set-Gas Semi | [v0.3.18](https://github.com/Set5dot0/Groundwork-Sim-Tanker/releases/tag/v0.3.18) |
-| Quarry Side Dump | [v0.1.22 in the launcher](https://github.com/Set5dot0/groundwork-mod-loader/releases/tag/v0.2.53) |
+| Ready-Set-Gas Semi | [v0.3.19](https://github.com/Set5dot0/Groundwork-Sim-Tanker/releases/tag/v0.3.19) |
+| Quarry Side Dump | [v0.1.22 in the launcher](https://github.com/Set5dot0/groundwork-mod-loader/releases/tag/v0.2.56) |
 | Groundwork Save Editor | [v0.1.0](https://github.com/Set5dot0/Groundwork-Sim-Save-Editor/releases/tag/v0.1.0) |
 
 ## Asset use
