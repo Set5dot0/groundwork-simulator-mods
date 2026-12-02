@@ -1,0 +1,170 @@
+USER CONFIRMATION - 2026-11-06
+The original tester reported that the v0.2.6 fix worked in-game. This is
+user-reported confirmation, not a locally observed Windows session or a
+complete save/reopen/recovery test. Sharing update adds recipient instructions
+only; executable, installer logic and payload remain unchanged.
+
+ADDITIONAL SAVE/RELOAD AUDIT - 2026-11-06
+See SAVE_RELOAD_AUDIT.txt and test_save_reload.py. No executable changes.
+The real saved-game resolver redirects canonical map identities; Titan v0.15
+has a distinct identity and retains its path in the native routing tests.
+Real Windows save/reopen and asynchronous recovery remain unverified.
+
+Validation report - menu selector v0.2.6
+
+NEW USER OBSERVATION
+The map list now appears, but selecting a map still enters the default world.
+The screenshot establishes visible map choices; the reported load behavior
+is the reason to extend coverage beyond the earlier request-builder tests.
+
+CONFIRMED WORLD-LOADER OVERWRITE
+Consumer function 0x143bd9e60 fetches the queued launch resource. It calls
+clone function 0x1430c8c50 at 0x143bd9fb3, placing the selected MapPath at
+[RBP+0x30] (length at +0x40, source at +0x48).
+Starting at 0x143bd9fe0, the original code builds a campaign path. At
+0x143bda0f5 it loads the literal maps/main-map.groundwork-simulator-map;
+0x143bda109 calls PathBuf.push. The block at 0x143bda12b frees the selected
+path and 0x143bda14a..0x143bda15c overwrites it with that campaign MapPath.
+Thus earlier correct menu/request results did not prove the eventual map.
+
+v0.2.6 CHANGE
+Replace the original 5-byte TEST/JE at 0x143bd9fe0 with a jump to a small
+leaf guard. For nonzero requested path length, jump to 0x143bda160, retaining
+the cloned requested path and source. For an empty request, replay TEST R12
+and its original branch/continuation, preserving the campaign fallback.
+The guard does not allocate, free, push a stack frame or alter any data.
+
+NEW NATIVE REGRESSION
+The harness executes these actual emitted/original functions in order:
+- New-game request builder 0x144700e30.
+- Menu handoff 0x14470a640, including state tick updates.
+- Deferred command queue writer 0x1459abe60; function pointer/payload checked.
+- The world's request clone 0x1430c8c50.
+- The actual world path-resolution block from 0x143bd9fe0 to 0x143bda160.
+It stops at the following save/world-setup stage. Windows heap imports,
+save services, parent lookup and PathBuf.push are test callbacks. The request,
+queue, clone and path-replacement instructions themselves are not mocked.
+
+REPRODUCED WITH EXACT SHIPPED v0.2.5
+All 13 selected paths reach the queue and clone correctly, then every one is
+replaced with the campaign path and source 0 by the world-path consumer.
+This reproduces the user's reported default-map behavior. It does not prove
+which executable was installed on the user's PC at the time of the screenshot.
+
+PASSED WITH v0.2.6
+- All 13 chosen map paths, each tested with source values 0 and 1, survive
+  the request -> handoff -> queue -> clone -> world-path consumer sequence.
+- Empty requested paths retain the original campaign fallback.
+- A selected nonempty path does not require a campaign-root resource.
+- Other cloned request settings remain byte-for-byte unchanged.
+- No leaked path allocations; preferred base and base + 0x20000000 both pass.
+- Earlier startup, label/text assignment, action/navigation/request, CLI and
+  allocation tests pass unchanged.
+- Original, CLI, v0.2, v0.2.2, v0.2.3, v0.2.4 and v0.2.5 all transform to the
+  same v0.2.6 hash and restore the exact original bytes.
+- Patch bounds/nonoverlap, payload, PE protections/image size, builder unwind
+  entry and all 385794 original image-base relocation checks pass.
+
+CURRENT LIMITS
+No full Windows game session is run locally. Windows PowerShell/File.Replace,
+Steam startup, actual Bevy scheduling/rendering, world setup after the tested
+path consumer, real file loading/deserialization, save creation and gameplay
+remain unverified. The filesystem/save helpers named above are mocked.
+
+v0.2.6 executable SHA-256:
+56a1cc8b3566f1f0bedf8ac4e908621c58411152b4140c75f5e2dcf3de00693e
+
+Earlier audit - menu selector v0.2.5 (retained checks)
+
+AUDIT CONCLUSION
+The original v0.2.4 fix resolved the reported label bounds check but did not
+cover the fresh-game request builder. The full audit reproduced two more
+faults and fixed them in v0.2.5. Passing native tests are not certification
+of a complete Windows game session; the limits below remain explicit.
+
+REPRODUCED ORIGINAL FAILURES
+1. v0.2.2: discovery has 13 maps, but startup builds only BACK before the
+   update system captures the catalog.
+2. v0.2.3: map index 1 reaches the exact reported bounds-panic site:
+   S-91a5d74813d8a19f73314d90, column 20.
+   The normalized SHA-256 file:line fingerprint resolves to:
+   crates/groundwork_simulator_app/src/overlays/start_menu/update_start_menu.rs
+   line 1648. Rust Location: 0x1493e6498; panic reference: 0x143a9c86a.
+   Its original branch at 0x143a9a5f8 only allows index 0. Index 0 also
+   incorrectly overwrites the first map label with Spruce Valley.
+3. v0.2.4: complete request function 0x144700e30 launches the main-map-v2
+   package for index 0 and returns 'that map slot is empty' for index 1.
+   The checks at 0x144700e89 and 0x144701167 still assume campaign slot 0.
+4. Prior CLI exception: non-map fallback uses CMP flags instead of the
+   original TEST flags; an empty argument takes the wrong original branch.
+
+CHANGES
+- Retain discovery capture at 0x1445f284e, before startup UI construction.
+  It stores an independent borrowed Vec header, not a discovery-stack pointer.
+- Retain label lookup at 0x143a9a5f2..0x143a9a66c. It indexes the live catalog,
+  checks bounds/null inputs and reuses original title cloning/assignment.
+- Fresh-game request routing at 0x144700e89 and lookup at 0x144701167 now
+  select catalog[index]. The original package path/source copy, readiness,
+  save confirmation/retry and preparation/error handling are reused.
+- Reissue TEST RBX,RBX before falling back to the original CLI parser.
+  The exact map exception and negative-length guard remain intact.
+
+PASSED NATIVE CHECKS, AT PREFERRED BASE AND BASE + 0x20000000
+- Actual scanner hook plus original Rust menu entry/prologue/dispatch creates
+  13 report-matching map rows plus BACK before any update capture.
+- Overwriting the discovery stack header does not invalidate that snapshot.
+- Label cloning handles every map index; bad indices, null/empty catalogs,
+  null data and empty names do not read an invalid entry.
+- Actual original Text-component assignment/equality/free paths execute.
+  Every map name is committed, unchanged names retain their existing buffer,
+  update ticks are set only on changes, UTF-8/empty names work and no string
+  allocations remain leaked. The outer Bevy query iterator is a stop stub.
+- Complete original menu-action function executes through its prologue,
+  action table, patched selection arm, common state updates and epilogue.
+  New Game, map selection, Back and settings retain the clicked map index.
+- Complete original fresh-game request function returns the correct package
+  path/source for all 13 maps, across slot IDs 0, 3, 7 and 255. These tests
+  observe the request; they do not open a real map or save file.
+- Empty/out-of-range/UINT64_MAX selections, null catalog data, unready save
+  snapshot, no selected map, pending confirmation, confirmed retry and save
+  preparation errors follow the expected paths.
+- Request path cases include spaces and UTF-8. Allocation counts return to 0.
+- Actual game allocator wrapper at 0x148392770 executes its GetProcessHeap
+  call and HeapAlloc tail call with test imports; copy/compare/free are mocks.
+- Exact map argument is accepted; ordinary/empty arguments and negative
+  length guards preserve the expected CLI branch behavior.
+- Builder covers 0..4096 entries, UTF-8/empty names and allocation cleanup.
+- Existing capture ABI and isolated selection bounds tests still pass.
+
+INSTALLER AND BINARY CHECKS
+- Clean GCC builds with -Wall -Wextra -Werror reproduce the executable hash.
+- Original, CLI-only, v0.2, v0.2.2, v0.2.3 and v0.2.4 byte transforms all
+  produce the same v0.2.5 SHA-256. Inverse changes/truncation restore original.
+- All patch bounds/nonoverlap, payload hash, section permissions/image size,
+  sorted exception table and builder unwind entry are checked.
+- All 385794 original image-base relocations avoid replaced bytes.
+- Static review: installer refuses unknown hashes and unrelated/corrupt
+  backups, prepares and hashes complete output before replacement, keeps an
+  original backup and uses a real unique File.Replace rollback path.
+- CMD launchers quote their script paths; installer has explicit GameExe
+  input and a file-picker fallback for nonstandard install locations.
+- Source and payload copies match the tested working files; ZIP CRC passes.
+
+REMAINING CAMPAIGN-ID CHECKS REVIEWED
+0x1445f3221: discovery's canonical title/identity handling.
+0x1446ff9f0: recognizes canonical-map packages while resolving saved games.
+0x14470150e: installed-campaign fallback for an existing saved-game path.
+0x1442c44f4: canonical recognizer call in bear/wildlife code (bear.rs).
+The original click-arm lookup is bypassed by the new catalog-index arm.
+These remaining identity checks do not choose a fresh game's map. They are
+not changed to pretend every custom map is the campaign.
+
+NOT VERIFIED LOCALLY
+Windows PowerShell execution, actual Windows File.Replace behavior or denied
+access, the complete Bevy world/scheduler, rendered UI/scrolling, Steam/overlay
+startup, real save-file creation, map deserialization, spawning and gameplay.
+The native harness mocks save-slot services and selected Windows imports.
+It exercises selected engine functions and components, not the whole game.
+
+Earlier v0.2.5 executable SHA-256:
+b41e91c5bcdcd8aa94f17a91e6705579457f40255ab9acb4ef2ba75069711b77

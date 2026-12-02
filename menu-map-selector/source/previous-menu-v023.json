@@ -1,0 +1,439 @@
+{
+  "version": "0.2.3-menu-startup-construction",
+  "original_sha256": "8c084be0f38f2cfc450394639b9ea8f9a307d8879e7b99ba6a175a8390cfb008",
+  "prior_patch_sha256": "d55d641b3e2c14a02a4863ee113b98dfc9d793c2fff176e24b0d6548d9934959",
+  "patched_sha256": "24c5c8c34ae52ebf8162bef04400a2aadd93748f6bb893aaa5c363b56b72d025",
+  "file_size": 199621632,
+  "patched_file_size": 199623168,
+  "payload_file": "menu-payload.bin",
+  "payload_sha256": "7c20b0e93c7739c97b82427dc896ad7039fc0737c2ed49eb19fb84b8d56e0f95",
+  "patches": [
+    {
+      "offset": 560,
+      "original": "7B9EC508",
+      "patched": "AD9EC508",
+      "purpose": "Extend executable section over previously unused padding"
+    },
+    {
+      "offset": 77045848,
+      "original": "0F8953010000",
+      "patched": "E923022E0490",
+      "purpose": "Route developer-argument check through map-only exception"
+    },
+    {
+      "offset": 147169920,
+      "original": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "patched": "4885DB0F88D5FDD1FB4883FB030F851EFFD1FB66813A6D610F8513FFD1FB807A02700F8509FFD1FBE923FDD1FB",
+      "purpose": "Accept only the exact map argument at this check"
+    },
+    {
+      "offset": 73343031,
+      "original": "4883BDF05D020021751D488B8DE85D020041B821000000488D154D27DF04E8925B2B0485C07445",
+      "patched": "E96700000090909090909090909090909090909090909090909090909090909090909090909090",
+      "purpose": "Keep extension/manifest validation and scan all map filenames"
+    },
+    {
+      "offset": 74428335,
+      "original": "41B80400000031D2E8B46BC9034885C00F842D0B00004889C6C7004241434B41B81700000031D2E8956BC9034885C00F84650B00004889C70F10053A91CE040F1100",
+      "patched": "4C89F1488B1547B4760748FF0568B4760748891569B4760748833D59B4760701750748891560B476074C8D05916BC9034C8D0DFACB1A04E855A47607E9D00A000090",
+      "purpose": "Build the Choose a Map page from the loaded map catalog"
+    },
+    {
+      "offset": 74481538,
+      "original": "48837808000F84BD06000041B81600000031D2E8D69BC8034885C00F84CF1600000F1005C7D0CD040F110048B9697320656D7074794889480E48C706160000004889460848C7461016000000E987030000",
+      "patched": "4C8B4008488B8288000000488B004C3B40100F83F5070000488B42088B481C488B5010890A488B0848C701010000004C8941084889C8C6818D00000002E917FAFFFF909090909090909090909090909090",
+      "purpose": "Select the clicked map index and continue to difficulty selection"
+    },
+    {
+      "offset": 74453564,
+      "original": "4889CF488B8560060000",
+      "patched": "E9BF4176079090909090",
+      "purpose": "Capture the live map catalog before routing any menu page"
+    },
+    {
+      "offset": 73342030,
+      "original": "488B8570AF010048898580050300",
+      "patched": "E99D3A8707909090909090909090",
+      "purpose": "Seed map-catalog data when discovery finishes, before startup creates menu pages"
+    },
+    {
+      "offset": 294,
+      "original": "0600",
+      "patched": "0800",
+      "purpose": "Add code and writable state sections"
+    },
+    {
+      "offset": 316,
+      "original": "00A0C508",
+      "patched": "00A4C508",
+      "purpose": "Update executable code size"
+    },
+    {
+      "offset": 320,
+      "original": "00842003",
+      "patched": "00862003",
+      "purpose": "Update initialized data size"
+    },
+    {
+      "offset": 368,
+      "original": "0060E60B",
+      "patched": "0080E60B",
+      "purpose": "Update mapped image size"
+    },
+    {
+      "offset": 792,
+      "original": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "patched": "2E67776D617000005C0300000060E60B0004000000FCE50B000000000000000000000000200000602E67777374617465400000000070E60B000200000000E60B000000000000000000000000400000C0",
+      "purpose": "Describe the added executable code and map-catalog pointer sections"
+    },
+    {
+      "offset": 198365168,
+      "original": "000000000000000000000000",
+      "patched": "4060E60B9262E60B4463E60B",
+      "purpose": "Register Win64 unwind information for the new menu-building function"
+    },
+    {
+      "offset": 680,
+      "original": "F0D94700",
+      "patched": "FCD94700",
+      "purpose": "Extend the exception table over unused padding"
+    },
+    {
+      "offset": 452,
+      "original": "F0D94700",
+      "patched": "FCD94700",
+      "purpose": "Expose the added unwind table entry"
+    }
+  ],
+  "prior_patches": [
+    {
+      "offset": 560,
+      "original": "7B9EC508",
+      "patched": "AD9EC508",
+      "purpose": "Extend executable section over previously unused padding"
+    },
+    {
+      "offset": 77045848,
+      "original": "0F8953010000",
+      "patched": "E923022E0490",
+      "purpose": "Route developer-argument check through map-only exception"
+    },
+    {
+      "offset": 147169920,
+      "original": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "patched": "4885DB0F88D5FDD1FB4883FB030F851EFFD1FB66813A6D610F8513FFD1FB807A02700F8509FFD1FBE923FDD1FB",
+      "purpose": "Accept only the exact map argument at this check"
+    }
+  ],
+  "test_addresses": {
+    "capture": 5568356352,
+    "capture_entry": 5443165756,
+    "capture_continuation": 5443165766,
+    "loader_capture": 5568357104,
+    "loader_entry": 5442054222,
+    "loader_continuation": 5442054236,
+    "menu_jump_table": 5524783328,
+    "menu_build": 5568356416,
+    "menu_build_size": 594,
+    "adapter": 5443140527,
+    "selection": 5443193730,
+    "state": 5568360448,
+    "old_entry": 5443135504,
+    "old_epilogue": 5443143360,
+    "selection_success": 5443192283,
+    "selection_failure": 5443195791,
+    "allocator": 5506672496,
+    "copy": 5512005600,
+    "unwind_rva": 199648068
+  },
+  "previous_menu_sha256": "aefcd83352d4fb4d7fde667fe7e0368d788605c5fbd951a071420e9a72cce297",
+  "previous_menu_file_size": 199623168,
+  "previous_menu_patches": [
+    {
+      "offset": 560,
+      "original": "7B9EC508",
+      "patched": "AD9EC508",
+      "purpose": "Extend executable section over previously unused padding"
+    },
+    {
+      "offset": 77045848,
+      "original": "0F8953010000",
+      "patched": "E923022E0490",
+      "purpose": "Route developer-argument check through map-only exception"
+    },
+    {
+      "offset": 147169920,
+      "original": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "patched": "4885DB0F88D5FDD1FB4883FB030F851EFFD1FB66813A6D610F8513FFD1FB807A02700F8509FFD1FBE923FDD1FB",
+      "purpose": "Accept only the exact map argument at this check"
+    },
+    {
+      "offset": 73343031,
+      "original": "4883BDF05D020021751D488B8DE85D020041B821000000488D154D27DF04E8925B2B0485C07445",
+      "patched": "E96700000090909090909090909090909090909090909090909090909090909090909090909090",
+      "purpose": "Keep extension/manifest validation and scan all map filenames"
+    },
+    {
+      "offset": 74428335,
+      "original": "41B80400000031D2E8B46BC9034885C00F842D0B00004889C6C7004241434B41B817",
+      "patched": "4C89F1488B1547B476074C8D05B06BC9034C8D0D19CC1A04E874A47607E9EF0A0000",
+      "purpose": "Build the Choose a Map page from the loaded map catalog"
+    },
+    {
+      "offset": 74481538,
+      "original": "48837808000F84BD06000041B81600000031D2E8D69BC8034885C00F84CF1600000F1005C7D0CD040F110048B9697320656D7074794889480E48C706160000004889460848C7461016000000E987030000",
+      "patched": "4C8B4008488B8288000000488B004C3B40100F83F5070000488B42088B481C488B5010890A488B0848C701010000004C8941084889C8C6818D00000002E917FAFFFF909090909090909090909090909090",
+      "purpose": "Select the clicked map index and continue to difficulty selection"
+    },
+    {
+      "offset": 74456884,
+      "original": "E8D77CFFFF",
+      "patched": "E8C7347607",
+      "purpose": "Capture the live map catalog before building menu entries"
+    },
+    {
+      "offset": 294,
+      "original": "0600",
+      "patched": "0800",
+      "purpose": "Add code and writable state sections"
+    },
+    {
+      "offset": 316,
+      "original": "00A0C508",
+      "patched": "00A4C508",
+      "purpose": "Update executable code size"
+    },
+    {
+      "offset": 320,
+      "original": "00842003",
+      "patched": "00862003",
+      "purpose": "Update initialized data size"
+    },
+    {
+      "offset": 368,
+      "original": "0060E60B",
+      "patched": "0080E60B",
+      "purpose": "Update mapped image size"
+    },
+    {
+      "offset": 792,
+      "original": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "patched": "2E67776D61700000FC0200000060E60B0004000000FCE50B000000000000000000000000200000602E67777374617465080000000070E60B000200000000E60B000000000000000000000000400000C0",
+      "purpose": "Describe the added executable code and map-catalog pointer sections"
+    },
+    {
+      "offset": 198365168,
+      "original": "000000000000000000000000",
+      "patched": "4060E60B9262E60BE462E60B",
+      "purpose": "Register Win64 unwind information for the new menu-building function"
+    },
+    {
+      "offset": 680,
+      "original": "F0D94700",
+      "patched": "FCD94700",
+      "purpose": "Extend the exception table over unused padding"
+    },
+    {
+      "offset": 452,
+      "original": "F0D94700",
+      "patched": "FCD94700",
+      "purpose": "Expose the added unwind table entry"
+    }
+  ],
+  "previous_menu_versions": [
+    {
+      "version": "0.2-menu-picker",
+      "sha256": "aefcd83352d4fb4d7fde667fe7e0368d788605c5fbd951a071420e9a72cce297",
+      "file_size": 199623168,
+      "patches": [
+        {
+          "offset": 560,
+          "original": "7B9EC508",
+          "patched": "AD9EC508",
+          "purpose": "Extend executable section over previously unused padding"
+        },
+        {
+          "offset": 77045848,
+          "original": "0F8953010000",
+          "patched": "E923022E0490",
+          "purpose": "Route developer-argument check through map-only exception"
+        },
+        {
+          "offset": 147169920,
+          "original": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "patched": "4885DB0F88D5FDD1FB4883FB030F851EFFD1FB66813A6D610F8513FFD1FB807A02700F8509FFD1FBE923FDD1FB",
+          "purpose": "Accept only the exact map argument at this check"
+        },
+        {
+          "offset": 73343031,
+          "original": "4883BDF05D020021751D488B8DE85D020041B821000000488D154D27DF04E8925B2B0485C07445",
+          "patched": "E96700000090909090909090909090909090909090909090909090909090909090909090909090",
+          "purpose": "Keep extension/manifest validation and scan all map filenames"
+        },
+        {
+          "offset": 74428335,
+          "original": "41B80400000031D2E8B46BC9034885C00F842D0B00004889C6C7004241434B41B817",
+          "patched": "4C89F1488B1547B476074C8D05B06BC9034C8D0D19CC1A04E874A47607E9EF0A0000",
+          "purpose": "Build the Choose a Map page from the loaded map catalog"
+        },
+        {
+          "offset": 74481538,
+          "original": "48837808000F84BD06000041B81600000031D2E8D69BC8034885C00F84CF1600000F1005C7D0CD040F110048B9697320656D7074794889480E48C706160000004889460848C7461016000000E987030000",
+          "patched": "4C8B4008488B8288000000488B004C3B40100F83F5070000488B42088B481C488B5010890A488B0848C701010000004C8941084889C8C6818D00000002E917FAFFFF909090909090909090909090909090",
+          "purpose": "Select the clicked map index and continue to difficulty selection"
+        },
+        {
+          "offset": 74456884,
+          "original": "E8D77CFFFF",
+          "patched": "E8C7347607",
+          "purpose": "Capture the live map catalog before building menu entries"
+        },
+        {
+          "offset": 294,
+          "original": "0600",
+          "patched": "0800",
+          "purpose": "Add code and writable state sections"
+        },
+        {
+          "offset": 316,
+          "original": "00A0C508",
+          "patched": "00A4C508",
+          "purpose": "Update executable code size"
+        },
+        {
+          "offset": 320,
+          "original": "00842003",
+          "patched": "00862003",
+          "purpose": "Update initialized data size"
+        },
+        {
+          "offset": 368,
+          "original": "0060E60B",
+          "patched": "0080E60B",
+          "purpose": "Update mapped image size"
+        },
+        {
+          "offset": 792,
+          "original": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "patched": "2E67776D61700000FC0200000060E60B0004000000FCE50B000000000000000000000000200000602E67777374617465080000000070E60B000200000000E60B000000000000000000000000400000C0",
+          "purpose": "Describe the added executable code and map-catalog pointer sections"
+        },
+        {
+          "offset": 198365168,
+          "original": "000000000000000000000000",
+          "patched": "4060E60B9262E60BE462E60B",
+          "purpose": "Register Win64 unwind information for the new menu-building function"
+        },
+        {
+          "offset": 680,
+          "original": "F0D94700",
+          "patched": "FCD94700",
+          "purpose": "Extend the exception table over unused padding"
+        },
+        {
+          "offset": 452,
+          "original": "F0D94700",
+          "patched": "FCD94700",
+          "purpose": "Expose the added unwind table entry"
+        }
+      ]
+    },
+    {
+      "version": "0.2.2-menu-catalog-initialization",
+      "sha256": "82fa86124322612285d0fe291350940b9dba6f855a7e56418ad7a3ca0f0812f6",
+      "file_size": 199623168,
+      "patches": [
+        {
+          "offset": 560,
+          "original": "7B9EC508",
+          "patched": "AD9EC508",
+          "purpose": "Extend executable section over previously unused padding"
+        },
+        {
+          "offset": 77045848,
+          "original": "0F8953010000",
+          "patched": "E923022E0490",
+          "purpose": "Route developer-argument check through map-only exception"
+        },
+        {
+          "offset": 147169920,
+          "original": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "patched": "4885DB0F88D5FDD1FB4883FB030F851EFFD1FB66813A6D610F8513FFD1FB807A02700F8509FFD1FBE923FDD1FB",
+          "purpose": "Accept only the exact map argument at this check"
+        },
+        {
+          "offset": 73343031,
+          "original": "4883BDF05D020021751D488B8DE85D020041B821000000488D154D27DF04E8925B2B0485C07445",
+          "patched": "E96700000090909090909090909090909090909090909090909090909090909090909090909090",
+          "purpose": "Keep extension/manifest validation and scan all map filenames"
+        },
+        {
+          "offset": 74428335,
+          "original": "41B80400000031D2E8B46BC9034885C00F842D0B00004889C6C7004241434B41B817",
+          "patched": "4C89F1488B1547B476074C8D05B06BC9034C8D0D19CC1A04E874A47607E9EF0A0000",
+          "purpose": "Build the Choose a Map page from the loaded map catalog"
+        },
+        {
+          "offset": 74481538,
+          "original": "48837808000F84BD06000041B81600000031D2E8D69BC8034885C00F84CF1600000F1005C7D0CD040F110048B9697320656D7074794889480E48C706160000004889460848C7461016000000E987030000",
+          "patched": "4C8B4008488B8288000000488B004C3B40100F83F5070000488B42088B481C488B5010890A488B0848C701010000004C8941084889C8C6818D00000002E917FAFFFF909090909090909090909090909090",
+          "purpose": "Select the clicked map index and continue to difficulty selection"
+        },
+        {
+          "offset": 74453564,
+          "original": "4889CF488B8560060000",
+          "patched": "E9BF4176079090909090",
+          "purpose": "Capture the live map catalog before routing any menu page"
+        },
+        {
+          "offset": 294,
+          "original": "0600",
+          "patched": "0800",
+          "purpose": "Add code and writable state sections"
+        },
+        {
+          "offset": 316,
+          "original": "00A0C508",
+          "patched": "00A4C508",
+          "purpose": "Update executable code size"
+        },
+        {
+          "offset": 320,
+          "original": "00842003",
+          "patched": "00862003",
+          "purpose": "Update initialized data size"
+        },
+        {
+          "offset": 368,
+          "original": "0060E60B",
+          "patched": "0080E60B",
+          "purpose": "Update mapped image size"
+        },
+        {
+          "offset": 792,
+          "original": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "patched": "2E67776D61700000FC0200000060E60B0004000000FCE50B000000000000000000000000200000602E67777374617465080000000070E60B000200000000E60B000000000000000000000000400000C0",
+          "purpose": "Describe the added executable code and map-catalog pointer sections"
+        },
+        {
+          "offset": 198365168,
+          "original": "000000000000000000000000",
+          "patched": "4060E60B9262E60BE462E60B",
+          "purpose": "Register Win64 unwind information for the new menu-building function"
+        },
+        {
+          "offset": 680,
+          "original": "F0D94700",
+          "patched": "FCD94700",
+          "purpose": "Extend the exception table over unused padding"
+        },
+        {
+          "offset": 452,
+          "original": "F0D94700",
+          "patched": "FCD94700",
+          "purpose": "Expose the added unwind table entry"
+        }
+      ]
+    }
+  ]
+}

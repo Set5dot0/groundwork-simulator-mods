@@ -1,0 +1,58 @@
+{
+  "author": "SetAName",
+  "compatibility": {
+    "bevy": true,
+    "browserMinimumVersion": "0.0.124"
+  },
+  "contentHash": "935b9afbe512db6b6043d4a206c32aa2299468c251360e2fe518aca81c0691d4",
+  "counts": {
+    "entities": 23320,
+    "railways": 0,
+    "roads": 0,
+    "spawns": 16,
+    "stages": 0,
+    "vehicles": 4,
+    "waters": 0
+  },
+  "createdAt": "2026-11-05T00:00:00.000Z",
+  "description": "Weathered gravel roads with exposed dirt, grass verges and intermittent grass between the wheel tracks. Created by SetAName.",
+  "dimensions": {
+    "cellSizeM": 1,
+    "cellsX": 912,
+    "cellsZ": 880,
+    "lengthM": 880,
+    "originX": -456,
+    "originZ": -440,
+    "pointCount": 804353,
+    "pointsX": 913,
+    "pointsZ": 881,
+    "widthM": 912
+  },
+  "entries": {
+    "baseGrass": "terrain/base-grass.u8",
+    "baseHeight": "terrain/base-height.f32",
+    "baseSurface": "terrain/base-surface.u8",
+    "goldDepth": "terrain/gold-depth.u8",
+    "goldDepthHigh": "terrain/gold-depth-high.u8",
+    "goldRichness": "terrain/gold-richness.u8",
+    "goldThickness": "terrain/gold-thickness.u8",
+    "manifest": "manifest.json",
+    "materialSurface": "terrain/material-surface.u8",
+    "project": "project.json",
+    "protectedMask": "terrain/protected.u8",
+    "runtimeGrass": "terrain/runtime-grass.u8",
+    "runtimeHeight": "terrain/runtime-height.f32",
+    "runtimeSurface": "terrain/runtime-surface.u8",
+    "thumbnail": "thumbnail.webp",
+    "waterDepth": "terrain/water-depth.f32",
+    "waterVelocityX": "terrain/water-velocity-x.f32",
+    "waterVelocityZ": "terrain/water-velocity-z.f32"
+  },
+  "format": "groundwork-simulator-map",
+  "formatVersion": 1,
+  "id": "map-fd129596-0823-5b03-a3a6-9a4893667562",
+  "name": "Titan Canyon v0.36",
+  "slug": "titan-canyon-v036",
+  "thumbnail": "thumbnail.webp",
+  "updatedAt": "2026-11-16T22:09:32Z"
+}

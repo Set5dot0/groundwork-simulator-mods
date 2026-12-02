@@ -1,0 +1,163 @@
+{
+  "version": "0.3.1",
+  "game_build": "0.1.3.5",
+  "original_sha256": "d6022a93ed5a5c9577e72962e335917e7699a6c00a0695e53c31c25bfc73dc2b",
+  "patched_sha256": "ef8674cc8f713c3107973ee7520ddd8cd2602c807cd831fc7f2bbfd605fb46fb",
+  "file_size": 208971776,
+  "patched_file_size": 208973312,
+  "payload_file": "menu-payload.bin",
+  "payload_sha256": "2dbc5f37e5b6a244571b7d095f3b33c6e806a5bec7562d45d67afcfa80043abb",
+  "patches": [
+    {
+      "offset": 75777306,
+      "original": "4883BDB035030021751D488B8DA835030041B821000000488D152EE42705E8CF5C5F0485C07445",
+      "patched": "E96700000090909090909090909090909090909090909090909090909090909090909090909090",
+      "purpose": "Keep extension/manifest validation and scan all map filenames"
+    },
+    {
+      "offset": 76931903,
+      "original": "41B80400000031D2E8B42CFC034885C00F842D0B00004889C6C7004241434B41B81700000031D2E8952CFC034885C00F84650B00004889C70F10055A3F16050F1100",
+      "patched": "4C89F1488B15B720DF0748FF05D820DF07488915D920DF0748833DC920DF07017507488915D020DF074C8D05912CFC034C8D0D8ABE4D04E8C510DF07E9D00A000090",
+      "purpose": "Build the Choose a Map page from the loaded map catalog"
+    },
+    {
+      "offset": 76984772,
+      "original": "48837808000F84BD06000041B81600000031D2E8245EFB034885C00F84F21600000F1005618115050F110048B9697320656D7074794889480E48C706160000004889460848C7461016000000E987030000",
+      "patched": "4C8B4008488B8288000000488B004C3B40100F83F5070000488B42088B481C488B5010890A488B0848C701010000004C8941084889C8C6818D00000002E935F5FFFF909090909090909090909090909090",
+      "purpose": "Select the clicked map index and continue to difficulty selection"
+    },
+    {
+      "offset": 76956524,
+      "original": "48898DB8040000488B8560060000",
+      "patched": "E98FB0DE07909090909090909090",
+      "purpose": "Capture the live map catalog before routing any menu page"
+    },
+    {
+      "offset": 75776305,
+      "original": "488B85C0C6010048898560960300",
+      "patched": "E9BAB5F007909090909090909090",
+      "purpose": "Seed map-catalog data when discovery finishes, before startup creates menu pages"
+    },
+    {
+      "offset": 63427328,
+      "original": "498B084885C90F85CF220000488B4518488B48104885C94C8BA5E001000049BA6D61696E2D6D61700F8485010000488B4518488B400848C1E104488D148931C9EB1B66666666662E0F1F8400000000004883C1504839CA0F845601000048837C08480B75EB4C8B4408404D8B084D31D14D8B40034931F04D09C875D4",
+      "patched": "498B08488B45184C8BA5E00100004885C00F849C010000483B48100F8392010000488B40084885C00F8485010000486BC950E945000000909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090",
+      "purpose": "Refresh each map label by catalog index instead of the one-map campaign array"
+    },
+    {
+      "offset": 76952505,
+      "original": "48837A08000F84D3020000",
+      "patched": "E9D9020000909090909090",
+      "purpose": "Route fresh-game map selection through the catalog-index lookup"
+    },
+    {
+      "offset": 76953239,
+      "original": "4885FF0F8424FDFFFF48C1E704488D04BF31FF48B96D61696E2D6D617049B86E2D6D61702D7632EB0D4883C7504839F80F84F7FCFFFF49837C3C480B75EB4D8B4C3C404D8B114931CA4D8B49034D31C14D09D175D4",
+      "patched": "488B42084839F80F8320FDFFFF4D85E40F8417FDFFFF486BF850E936000000909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090",
+      "purpose": "Launch the selected catalog map, preserving its package path and source"
+    },
+    {
+      "offset": 64319712,
+      "original": "4D85E47471",
+      "patched": "E95D869F08",
+      "purpose": "Keep the queued map path/source in the world loader instead of replacing it with main-map"
+    },
+    {
+      "offset": 79857704,
+      "original": "0F8953010000",
+      "patched": "E92E6FB20790",
+      "purpose": "Accept only the map argument at the developer-argument check"
+    },
+    {
+      "offset": 286,
+      "original": "0600",
+      "patched": "0800",
+      "purpose": "Add code and writable state sections"
+    },
+    {
+      "offset": 308,
+      "original": "00BE2009",
+      "patched": "00C22009",
+      "purpose": "Update executable code size"
+    },
+    {
+      "offset": 312,
+      "original": "00125403",
+      "patched": "00145403",
+      "purpose": "Update initialized data size"
+    },
+    {
+      "offset": 360,
+      "original": "0000750C",
+      "patched": "0020750C",
+      "purpose": "Update mapped image size"
+    },
+    {
+      "offset": 784,
+      "original": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "patched": "2E67776D61700000A80300000000750C0004000000A8740C000000000000000000000000200000602E67777374617465400000000010750C0002000000AC740C000000000000000000000000400000C0",
+      "purpose": "Describe the added executable code and map-catalog pointer sections"
+    },
+    {
+      "offset": 207700576,
+      "original": "000000000000000000000000",
+      "patched": "4000750C9202750C9003750C",
+      "purpose": "Register Win64 unwind information for the new menu-building function"
+    },
+    {
+      "offset": 672,
+      "original": "600A4A00",
+      "patched": "6C0A4A00",
+      "purpose": "Extend the exception table over unused padding"
+    },
+    {
+      "offset": 444,
+      "original": "600A4A00",
+      "patched": "6C0A4A00",
+      "purpose": "Expose the added unwind table entry"
+    }
+  ],
+  "test_addresses": {
+    "capture": 5577703424,
+    "capture_entry": 5445668716,
+    "capture_continuation": 5445668730,
+    "loader_capture": 5577704176,
+    "loader_entry": 5444488497,
+    "loader_continuation": 5444488511,
+    "menu_jump_table": 5532056380,
+    "menu_build": 5577703488,
+    "menu_build_size": 594,
+    "adapter": 5445644095,
+    "selection": 5445696964,
+    "state": 5577707520,
+    "old_entry": 5445639072,
+    "old_epilogue": 5445646928,
+    "selection_success": 5445694267,
+    "selection_failure": 5445699025,
+    "allocator": 5512502272,
+    "copy": 5517848064,
+    "map_label": 5432139520,
+    "map_label_continuation": 5432145648,
+    "map_label_panic": 5432148443,
+    "map_label_location": 5530994656,
+    "map_label_fallback_text": 5530988189,
+    "request_entry": 5445664608,
+    "action_entry": 5445693968,
+    "action_jump_table": 5532057092,
+    "stack_probe": 5517844640,
+    "slot_query": 5448286512,
+    "slot_prepare": 5448304352,
+    "heap_get_iat": 5521857536,
+    "heap_allocate_iat": 5521857512,
+    "heap_free_iat": 5521857528,
+    "cli_entry": 5448569896,
+    "cli_cave": 5577704283,
+    "world_path_entry": 5433031904,
+    "world_path_continue": 5433032288,
+    "world_path_guard": 5577704258,
+    "request_handoff": 5445703888,
+    "queue_request": 5467112464,
+    "clone_request": 5420020624,
+    "unwind_rva": 208995216
+  }
+}

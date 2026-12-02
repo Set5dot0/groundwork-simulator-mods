@@ -1,0 +1,43 @@
+Created by SetAName
+
+GROUNDWORK SIMULATOR CUSTOM MAPS
+Menu Map Selector v0.3.4
+
+INSTALL
+
+1. Close Groundwork Simulator and extract the full ZIP.
+2. Run Run.cmd (or Enable_Menu_Maps.cmd). If asked, choose game.exe in your own game
+   installation. In Steam, open Manage > Browse local files to find it.
+3. Put each .groundwork-simulator-map package directly in assets\maps in
+   that installation. If your map download is a ZIP, extract the map first.
+4. Clear any old --map or --no-menu Steam launch options. Launch normally,
+   select New Game, choose your map, and use an unused save slot.
+
+The installer verifies the exact supported Windows x64 executable by SHA-256.
+This package supports the checked 0.1.3.1, 0.1.3.3, 0.1.3.5, 0.1.4.7 and 0.1.4.8
+builds. Choose your map from New Game. If Windows explicitly
+denies file access, rerun Enable_Menu_Maps.cmd as administrator.
+
+MAP PACKAGES
+
+Restart the game after adding map files. Keep the official package for Spruce
+Valley and give each custom map a distinct filename and internal slug. The
+campaign reserves main-map and main-map-v2. An existing save retains its world.
+
+To share the selector with another player, send them the entire selector ZIP
+and the custom map package. They can run the installer on their own game.exe.
+
+RESTORE
+
+Close the game and run Restore_Original.cmd. The installer verifies the
+backup for the installed build, including the Mod Launcher's backup
+when the standalone copy is missing. Steam updates can replace the patched
+executable. After an update, run Enable_Menu_Maps.cmd to check the build and
+enable the selector again if it is supported. Enabling the selector on
+0.1.4.7 or 0.1.4.8 invalidates the executable's original Windows signature. Restoring
+the verified original backup restores its signature.
+
+DIAGNOSTICS
+
+Run Collect_Diagnostics.cmd to produce Groundwork_Menu_Report.txt. Review the
+report before sharing it because it can include paths and map names.

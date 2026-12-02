@@ -1,0 +1,27 @@
+Groundwork Simulator Menu Map Selector v0.3.1
+Windows x64 game 0.1.3.5, build 01deb04658b01f516c277f5de744dde0ebb8363f
+
+Original SHA-256
+d6022a93ed5a5c9577e72962e335917e7699a6c00a0695e53c31c25bfc73dc2b
+Patched SHA-256
+ef8674cc8f713c3107973ee7520ddd8cd2602c807cd831fc7f2bbfd605fb46fb
+
+The native x86-64 harness passed at the preferred and a relocated image base.
+- Catalog handoff before menu startup, 13 fixture map rows and Back, and label
+  refresh including UTF-8, empty titles and out-of-range selections.
+- New Game, map selection and difficulty dispatch, slot confirmation, and
+  the requested map package and source through the native world-load queue.
+- Titan Canyon fixture resume, campaign aliases, missing paths, the official
+  fallback for empty paths, and the command-line parser's map exception.
+
+The transform tests patched, restored and re-patched the uploaded executable
+byte for byte. PE section permissions, the appended Win64 unwind entry and
+all 392,833 original relocation targets passed the checks.
+
+The 0.1.3.3 patch also rebuilt byte for byte and passed its five supplied
+test scripts. The 0.1.3.1 package data and payload retain their shipped bytes.
+
+The Linux harness runs selected native instructions with mocked Windows,
+filesystem, map reader and save services. It stops before world
+deserialization. Windows PowerShell, Steam startup, the rendered menu,
+gameplay and complete in-game save reload remain untested for 0.1.3.5.

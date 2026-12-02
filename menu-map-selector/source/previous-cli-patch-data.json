@@ -1,0 +1,27 @@
+{
+  "original_sha256": "8c084be0f38f2cfc450394639b9ea8f9a307d8879e7b99ba6a175a8390cfb008",
+  "patched_sha256": "d55d641b3e2c14a02a4863ee113b98dfc9d793c2fff176e24b0d6548d9934959",
+  "file_size": 199621632,
+  "cave_va": "0x148c5ae80",
+  "entry_va": "0x14497ac58",
+  "patches": [
+    {
+      "offset": 560,
+      "original": "7B9EC508",
+      "patched": "AD9EC508",
+      "purpose": "Extend executable section over previously unused padding"
+    },
+    {
+      "offset": 77045848,
+      "original": "0F8953010000",
+      "patched": "E923022E0490",
+      "purpose": "Route developer-argument check through map-only exception"
+    },
+    {
+      "offset": 147169920,
+      "original": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "patched": "4885DB0F88D5FDD1FB4883FB030F851EFFD1FB66813A6D610F8513FFD1FB807A02700F8509FFD1FBE923FDD1FB",
+      "purpose": "Accept only the exact map argument at this check"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+Groundwork Simulator Menu Map Selector v0.3.2
+Windows x64 game 0.1.4.7
+
+The package was built from the unmodified Windows executable supplied for
+0.1.4.7. See builds/0.1.4.7/menu-patch-data.json for the exact hashes.
+
+Native x86-64 fixtures passed at the preferred and a relocated image base.
+- Startup catalog handoff, 13 map rows and Back, correct labels with UTF-8,
+  menu navigation, and bounds handling.
+- New Game and resume requests through the command queue and world-path
+  consumer, with campaign fallback and existing save-slot behavior.
+- The Titan Canyon v0.36 manifest identity retains the selected package path
+  and source. Its archive also passed a ZIP integrity check.
+
+The installer transform reproduced the same patched bytes and reversed them
+back to the exact original. The PE section layout, checksum, certificate
+placement, unwind metadata, and all 397,196 original relocation targets
+passed verification. Code changes invalidate the publisher signature during
+use. Restore_Original.cmd verifies and restores the signed backup.
+
+The native fixtures use test replacements for Windows, filesystem, manifest
+and save services. They stop before map deserialization. Windows PowerShell,
+Steam launch, rendered gameplay and full in-game saving remain untested.

@@ -1,0 +1,58 @@
+{
+  "author": "SetAName",
+  "compatibility": {
+    "bevy": true,
+    "browserMinimumVersion": "0.0.124"
+  },
+  "contentHash": "39f1634f70e6da7d0aad56a0c83d5f8ea82da4b634e11ee39e2815efb99aac0c",
+  "counts": {
+    "entities": 20019,
+    "railways": 0,
+    "roads": 0,
+    "spawns": 14,
+    "stages": 0,
+    "vehicles": 7,
+    "waters": 0
+  },
+  "createdAt": "2026-11-05T00:00:00.000Z",
+  "description": "Original-size canyon map. The northern road cliff blends into the canyon with an uneven natural toe, without the straight secondary ridge. Road level, flooded impact craters, deep Mud+, gold and native long grass retained. Created by SetAName. New empty save required.",
+  "dimensions": {
+    "cellSizeM": 1,
+    "cellsX": 784,
+    "cellsZ": 752,
+    "lengthM": 752,
+    "originX": -392,
+    "originZ": -376,
+    "pointCount": 591105,
+    "pointsX": 785,
+    "pointsZ": 753,
+    "widthM": 784
+  },
+  "entries": {
+    "baseGrass": "terrain/base-grass.u8",
+    "baseHeight": "terrain/base-height.f32",
+    "baseSurface": "terrain/base-surface.u8",
+    "goldDepth": "terrain/gold-depth.u8",
+    "goldDepthHigh": "terrain/gold-depth-high.u8",
+    "goldRichness": "terrain/gold-richness.u8",
+    "goldThickness": "terrain/gold-thickness.u8",
+    "manifest": "manifest.json",
+    "materialSurface": "terrain/material-surface.u8",
+    "project": "project.json",
+    "protectedMask": "terrain/protected.u8",
+    "runtimeGrass": "terrain/runtime-grass.u8",
+    "runtimeHeight": "terrain/runtime-height.f32",
+    "runtimeSurface": "terrain/runtime-surface.u8",
+    "thumbnail": "thumbnail.webp",
+    "waterDepth": "terrain/water-depth.f32",
+    "waterVelocityX": "terrain/water-velocity-x.f32",
+    "waterVelocityZ": "terrain/water-velocity-z.f32"
+  },
+  "format": "groundwork-simulator-map",
+  "formatVersion": 1,
+  "id": "map-8d8d442f-3259-57a5-adbd-a2e6458ef485",
+  "name": "Titan Canyon v0.15 \u2014 Natural Northern Cliff",
+  "slug": "titan-canyon-v015",
+  "thumbnail": "thumbnail.webp",
+  "updatedAt": "2026-11-06T06:52:25Z"
+}

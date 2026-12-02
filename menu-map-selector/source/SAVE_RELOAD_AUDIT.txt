@@ -1,0 +1,87 @@
+Groundwork Simulator - saved-map routing audit, 2026-11-06
+
+RESULT
+There is a separate canonical-map redirect in Load Game. An existing saved
+map path is cloned, its package manifest is examined and its normalized slug
+(or name when the slug is blank) is checked against main-map / main-map-v2.
+If it matches, the first installed main-map-v2 catalog entry replaces the
+saved path and source. The redirect applies even when the saved path exists.
+Unique custom identities bypass that replacement.
+
+This is separate from v0.2.6's world-consumer guard. The guard preserves the
+path it receives; it cannot undo an earlier saved-game resolver redirect.
+No executable or installer changes were made for this audit.
+
+CURRENT TITAN PACKAGE CHECKED
+File: Titan_Canyon_v0.15.groundwork-simulator-map
+SHA-256: 43407f4ec6e201924d2391e404a494cb7318a74e2e5d276d122126ecc60882ad
+manifest.json and project.json agree on:
+  slug: titan-canyon-v015
+  name: Titan Canyon v0.15 - Natural Northern Cliff (em dash in actual name)
+  id: map-8d8d442f-3259-57a5-adbd-a2e6458ef485
+The actual manifest is included as titan-v015-manifest.json for test input.
+Its unique identity does not trigger the canonical-map redirect. This says
+nothing about the identity or paths stored in an older saved-game file.
+
+NATIVE REGRESSION
+test_save_reload.py executes these real game instructions:
+- Complete saved-game request function, including B-tree slot lookup.
+- Canonical-map recognizer, whitespace trimming, slug normalization and
+  original manifest/string destruction.
+- Canonical catalog search and saved-path/campaign-path clone/free branches.
+- Final path-existence success and failure branches and request epilogue.
+- Successful requests then go through native menu handoff, deferred command
+  queue writer, request clone and the actual v0.2.6 world-path consumer.
+
+PASS at preferred image base and base + 0x20000000:
+- Titan v0.15's actual slug/name retain the custom path and source.
+- main-map and main-map-v2 identities redirect to installed campaign.
+- Case/space normalization and name fallback also recognize the campaign.
+- A distinct slug wins over a title that happens to say Main Map V2.
+- A similar but different slug (main-map-v20) stays custom.
+- With no canonical catalog entry, the saved path/source are retained.
+- A parser failure retains the path for the later existence check.
+- A nonexistent final path returns an error; no save preparation is invoked.
+- Slots 1, 3 and 10, both source values 0 and 1, spaces and UTF-8 paths.
+- All path allocations are released and other request fields are preserved.
+- Earlier complete menu-action/request and fresh-world path tests still pass.
+
+PRECISE MOCK BOUNDARY
+File opening, metadata, final existence checks, parsed ZIP/JSON manifest
+results, save-slot presence and error formatting are test callbacks. Parser
+failure uses an empty error fixture with a no-op error destructor. Windows
+heap imports and memcpy are callbacks as in the earlier tests. The fixture
+does not open a real save, write a save or parse a map ZIP in native code.
+The full recognizer's comparison/normalization result is NOT mocked.
+
+RELATED RECOVERY CODE REVIEW (STATIC, NOT FULL WORKER EXECUTION)
+0x144934e30 starts save-catalog recovery when slot metadata is unavailable.
+It forwards the supplied candidate map-path vector; 0x14549af90 clones all
+entries. The candidate scan at 0x144933020 visits those entries and reads
+their manifests. The direct-save path helper at 0x144931690 builds the
+legacy world.groundwork-simulator path or a supplied valid identifier's
+maps/<identifier>.groundwork-simulator path. These reviewed functions do not
+contain an additional literal main-map/main-map-v2 campaign selection.
+Their complete asynchronous recovery, disk writes, backup selection and
+corrupt-save handling were not executed in this harness.
+
+RELEVANT ADDRESSES
+0x1446ff9f0: canonical-map recognizer.
+0x144700e30: fresh/resume request builder.
+0x1447014e5: resume path calls the recognizer.
+0x14470150e..0x14470168d: canonical catalog search and replacement.
+0x1447016b3: final existence check and success/error handling.
+0x143bd9fe0: world-path consumer guarded by v0.2.6.
+
+CORRECTION TO EARLIER AUDIT LABEL
+The other recognizer call at 0x1442c44f4 belongs to bear/wildlife code, not
+general game UI classification. Its Rust source location points to
+crates/groundwork_simulator_app/src/world_render/bear.rs.
+
+LIMIT
+No actual Windows save -> exit -> Load Game -> restored-world session has
+been run here. No user save file was available for this audit. Native routing
+tests and package identity checks do not prove world deserialization, entity
+restoration, save writing or all recovery behavior. The executable remains
+v0.2.6, SHA-256:
+56a1cc8b3566f1f0bedf8ac4e908621c58411152b4140c75f5e2dcf3de00693e
